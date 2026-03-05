@@ -1,334 +1,276 @@
-# 📊 Metodos Numericos
-## Diagramas de Flujo y Seudocodigo
+# 📊 Métodos Numéricos
 
-Este repositorio contiene los **diagramas de flujo y seudocodigos** de tres metodos numericos para encontrar raices de funciones reales.
+## Diagramas de Flujo y Seudocódigo
 
-## Metodos incluidos
+Este repositorio contiene los **diagramas de flujo y seudocódigos** de
+tres métodos numéricos utilizados para encontrar raíces de funciones
+reales.
+
+## Métodos incluidos
+
 1. Newton-Raphson
-2. Newton-Raphson Modificado (raices multiples)
-3. Falsa Posicion (Regula Falsi)
+2. Newton-Raphson Modificado (raíces múltiples)
+3. Método de Falsa Posición (Regula Falsi)
 
 ---
 
-# 1) Metodo de Newton-Raphson
+# 1️⃣ Método de Newton-Raphson
 
-## Formula
+## Fórmula
+
 $$
 x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
 $$
 
-## Diagrama de flujo (Mermaid)
+## Diagrama de Flujo
 
 ```mermaid
-flowchart TD;
-A((Inicio)) --> B[Leer f df x0 e Nmax];
-B --> C{Continuidad};
-C -- No --> C1[Error continuidad];
-C1 --> Z((Fin));
-C -- Si --> D[Init k 0 error inf x x0];
-D --> E{Condicion};
-E -- No --> S[Salida];
-E -- Si --> F[fx f de x];
-F --> G[dfx df de x];
-G --> H{dfx cero};
-H -- Si --> H1[Error derivada cero];
-H1 --> Z;
-H -- No --> I[xn x menos fx sobre dfx];
-I --> J[raiz xn];
-J --> K{xn no cero};
-K -- Si --> L[error abs xn menos x sobre abs xn];
-K -- No --> M[error abs xn menos x];
-L --> N[fc f de xn];
-M --> N;
-N --> O{abs fc menor igual e};
-O -- Si --> S;
-O -- No --> P[x xn];
-P --> Q[k k mas 1];
-Q --> E;
-S --> R{error menor igual e};
-R -- Si --> R1[Tolerancia];
-R1 --> Z;
-R -- No --> R2[Nmax];
-R2 --> Z;
+flowchart TD
+    A((Inicio)) --> B[Leer f, df, x0, e, Nmax]
+    B --> C{f y df continuas?}
+    C -- No --> C1[Error continuidad]
+    C1 --> Z((Fin))
+    C -- Si --> D["k=0, error=&infin;, x=x0"]
+    D --> E{"error &gt; e AND k &lt; Nmax?"}
+    E -- No --> S[Ir a salida]
+    E -- Si --> F["fx = f&#40;x&#41;"]
+    F --> G["dfx = df&#40;x&#41;"]
+    G --> H{dfx = 0?}
+    H -- Si --> H1[Error derivada cero]
+    H1 --> Z
+    H -- No --> I[xn = x - fx/dfx]
+    I --> J[raiz = xn]
+    J --> K{xn != 0?}
+    K -- Si --> L["error = &#124;xn-x&#124; / &#124;xn&#124;"]
+    K -- No --> M["error = &#124;xn-x&#124;"]
+    L --> N["fc = f&#40;xn&#41;"]
+    M --> N
+    N --> O{"&#124;fc&#124; &le; e?"}
+    O -- Si --> S
+    O -- No --> P[x = xn]
+    P --> Q[k = k + 1]
+    Q --> E
+    S --> R{"error &le; e?"}
+    R -- Si --> R1[Tolerancia alcanzada]
+    R1 --> Z
+    R -- No --> R2[Max iteraciones]
+    R2 --> Z
 ```
 
-## Seudocodigo
-```text
+## Seudocódigo
+
+```
 ALGORITMO NEWTON_RAPHSON
+
 ENTRADA: f(x), f'(x), x0, e, Nmax
-SALIDA: raiz_aprox o mensajes
 
-1 LEER f, f', x0, e, Nmax
+1  Leer f, f', x0, e, Nmax
 
-2 SI f o f' NO ES CONTINUA cerca de x0 (segun info del usuario) ENTONCES
-     ESCRIBIR "Error: continuidad"
-     ESCRIBIR "Revise f, f' o x0"
-     TERMINAR
-  FIN SI
+2  Si f o f' no es continua cerca de x0
+       Mostrar error
+       Terminar
 
-3 k <- 0
-  error <- INFINITO
-  x <- x0
-  raiz_aprox <- x
+3  k = 0
+   error = infinito
+   x = x0
 
-4 MIENTRAS (error > e) Y (k < Nmax) HACER
-     fx <- f(x)
-     dfx <- f'(x)
+4  Mientras error > e y k < Nmax
 
-     SI dfx = 0 ENTONCES
-         ESCRIBIR "Error: derivada cero"
-         ESCRIBIR "Revise x0 o cambie de metodo"
-         TERMINAR
-     FIN SI
+       fx  = f(x)
+       dfx = f'(x)
 
-     xn <- x - fx/dfx
-     raiz_aprox <- xn
+       Si dfx = 0
+           Mostrar error
+           Terminar
 
-     SI xn <> 0 ENTONCES
-         error <- ABS(xn - x) / ABS(xn)
-     SINO
-         error <- ABS(xn - x)
-     FIN SI
+       xn = x - fx / dfx
 
-     SI ABS(f(xn)) <= e ENTONCES
-         ESCRIBIR "Se encontro cero aproximado"
-         SALIR DEL BUCLE
-     FIN SI
+       Si xn != 0
+           error = |xn - x| / |xn|
+       Sino
+           error = |xn - x|
 
-     x <- xn
-     k <- k + 1
-  FIN MIENTRAS
+       Si |f(xn)| <= e
+           salir
 
-5 SI error <= e ENTONCES
-     ESCRIBIR "Se alcanzo tolerancia"
-     ESCRIBIR "Raiz aproximada:", raiz_aprox
-  SINO
-     ESCRIBIR "Se alcanzo Nmax"
-     ESCRIBIR "Ultima raiz aproximada:", raiz_aprox
-  FIN SI
+       x = xn
+       k = k + 1
 
-6 DEVOLVER raiz_aprox
-FIN
+5  Mostrar resultado
 ```
 
 ---
 
-# 2) Newton-Raphson Modificado (Raices Multiples)
+# 2️⃣ Newton-Raphson Modificado (Raíces Múltiples)
 
-## Formula
+## Fórmula
+
 $$
-x_{n+1} = x_n - \frac{f(x_n) f'(x_n)}{(f'(x_n))^2 - f(x_n) f''(x_n)}
+x_{n+1} = x_n - \frac{f(x_n)\,f'(x_n)}{[f'(x_n)]^2 - f(x_n)\,f''(x_n)}
 $$
 
-## Diagrama de flujo (Mermaid)
+## Diagrama de Flujo
 
 ```mermaid
-flowchart TD;
-A((Inicio)) --> B[Leer f df d2f x0 e Nmax];
-B --> C{Continuidad};
-C -- No --> C1[Error continuidad];
-C1 --> Z((Fin));
-C -- Si --> D[Init k 0 error inf x x0];
-D --> E{Condicion};
-E -- No --> S[Salida];
-E -- Si --> F[fx f de x];
-F --> G[dfx df de x];
-G --> H[d2fx d2f de x];
-H --> I[den dfx por dfx menos fx por d2fx];
-I --> J{den cero};
-J -- Si --> J1[Error denominador];
-J1 --> Z;
-J -- No --> K[xn x menos fx por dfx sobre den];
-K --> L[raiz xn];
-L --> M{xn no cero};
-M -- Si --> N[error abs xn menos x sobre abs xn];
-M -- No --> O[error abs xn menos x];
-N --> P[fc f de xn];
-O --> P;
-P --> Q{abs fc menor igual e};
-Q -- Si --> S;
-Q -- No --> R[x xn];
-R --> T[k k mas 1];
-T --> E;
-S --> U{error menor igual e};
-U -- Si --> U1[Tolerancia];
-U1 --> Z;
-U -- No --> U2[Nmax];
-U2 --> Z;
+flowchart TD
+    A((Inicio)) --> B[Leer f, df, d2f, x0, e, Nmax]
+    B --> C{Funciones continuas?}
+    C -- No --> C1[Error continuidad]
+    C1 --> Z((Fin))
+    C -- Si --> D["k=0, error=&infin;, x=x0"]
+    D --> E{"error &gt; e AND k &lt; Nmax?"}
+    E -- No --> S[Ir a salida]
+    E -- Si --> F["fx = f&#40;x&#41;"]
+    F --> G["dfx = df&#40;x&#41;"]
+    G --> H["d2fx = d2f&#40;x&#41;"]
+    H --> I["den = dfx&sup2; - fx&middot;d2fx"]
+    I --> J{den = 0?}
+    J -- Si --> J1[Error denominador]
+    J1 --> Z
+    J -- No --> K["xn = x - &#40;fx&middot;dfx&#41;/den"]
+    K --> L[raiz = xn]
+    L --> M{xn != 0?}
+    M -- Si --> N["error = &#124;xn-x&#124; / &#124;xn&#124;"]
+    M -- No --> O["error = &#124;xn-x&#124;"]
+    N --> P["fc = f&#40;xn&#41;"]
+    O --> P
+    P --> Q{"&#124;fc&#124; &le; e?"}
+    Q -- Si --> S
+    Q -- No --> R[x = xn]
+    R --> T[k = k + 1]
+    T --> E
+    S --> U{"error &le; e?"}
+    U -- Si --> U1[Tolerancia alcanzada]
+    U1 --> Z
+    U -- No --> U2[Max iteraciones]
+    U2 --> Z
 ```
 
-## Seudocodigo
-```text
+## Seudocódigo
+
+```
 ALGORITMO NEWTON_MODIFICADO
+
 ENTRADA: f, f', f'', x0, e, Nmax
-SALIDA: raiz_aprox o mensajes
 
-1 LEER f, f', f'', x0, e, Nmax
+1  Leer datos
 
-2 SI f o f' o f'' NO ES CONTINUA cerca de x0 (segun info del usuario) ENTONCES
-     ESCRIBIR "Error: continuidad"
-     ESCRIBIR "Revise funciones o x0"
-     TERMINAR
-  FIN SI
+2  Verificar continuidad
 
-3 k <- 0
-  error <- INFINITO
-  x <- x0
-  raiz_aprox <- x
+3  k = 0
+   error = infinito
+   x = x0
 
-4 MIENTRAS (error > e) Y (k < Nmax) HACER
-     fx <- f(x)
-     dfx <- f'(x)
-     d2fx <- f''(x)
+4  Mientras error > e y k < Nmax
 
-     den <- (dfx*dfx) - (fx*d2fx)
+       fx   = f(x)
+       dfx  = f'(x)
+       d2fx = f''(x)
 
-     SI den = 0 ENTONCES
-         ESCRIBIR "Error: denominador cero"
-         ESCRIBIR "Revise x0 o cambie de metodo"
-         TERMINAR
-     FIN SI
+       den = dfx^2 - fx * d2fx
 
-     xn <- x - (fx*dfx)/den
-     raiz_aprox <- xn
+       Si den = 0
+           Error
 
-     SI xn <> 0 ENTONCES
-         error <- ABS(xn - x) / ABS(xn)
-     SINO
-         error <- ABS(xn - x)
-     FIN SI
+       xn = x - (fx * dfx) / den
 
-     SI ABS(f(xn)) <= e ENTONCES
-         ESCRIBIR "Se encontro cero aproximado"
-         SALIR DEL BUCLE
-     FIN SI
+       Calcular error
 
-     x <- xn
-     k <- k + 1
-  FIN MIENTRAS
+       Si |f(xn)| <= e
+           salir
 
-5 SI error <= e ENTONCES
-     ESCRIBIR "Se alcanzo tolerancia"
-     ESCRIBIR "Raiz aproximada:", raiz_aprox
-  SINO
-     ESCRIBIR "Se alcanzo Nmax"
-     ESCRIBIR "Ultima raiz aproximada:", raiz_aprox
-  FIN SI
+       x = xn
+       k = k + 1
 
-6 DEVOLVER raiz_aprox
-FIN
+5  Mostrar resultado
 ```
 
 ---
 
-# 3) Metodo de Falsa Posicion
+# 3️⃣ Método de Falsa Posición
 
-## Formula
+## Fórmula
+
 $$
-c = \frac{a f(b) - b f(a)}{f(b) - f(a)}
+c = \frac{a\,f(b) - b\,f(a)}{f(b) - f(a)}
 $$
 
-## Diagrama de flujo (Mermaid)
+## Diagrama de Flujo
+
 ```mermaid
-flowchart TD;
-A((Inicio)) --> B[Leer f a b e Nmax];
-B --> C{Continuidad};
-C -- No --> C1[Error continuidad];
-C1 --> Z((Fin));
-C -- Si --> D[fa f de a];
-D --> E[fb f de b];
-E --> F{fa por fb menor cero};
-F -- No --> F1[Error Bolzano];
-F1 --> Z;
-F -- Si --> G[Init k 0 error inf];
-G --> H{Condicion};
-H -- No --> S[Salida];
-H -- Si --> I[c formula falsa posicion];
-I --> J[fc f de c];
-J --> K[raiz c];
-K --> L{c no cero};
-L -- Si --> M[error abs b menos a sobre abs c];
-L -- No --> N[error abs b menos a];
-M --> O{abs fc menor igual e};
-N --> O;
-O -- Si --> S;
-O -- No --> P{fa por fc menor cero};
-P -- Si --> Q[b c];
-Q --> R[fb fc];
-P -- No --> T[a c];
-T --> U[fa fc];
-R --> V[k k mas 1];
-U --> V;
-V --> H;
-S --> W{error menor igual e};
-W -- Si --> W1[Tolerancia];
-W1 --> Z;
-W -- No --> W2[Nmax];
-W2 --> Z;
+flowchart TD
+    A((Inicio)) --> B[Leer f, a, b, e, Nmax]
+    B --> C{f continua en intervalo?}
+    C -- No --> C1[Error continuidad]
+    C1 --> Z((Fin))
+    C -- Si --> D["fa = f&#40;a&#41;"]
+    D --> E["fb = f&#40;b&#41;"]
+    E --> F{"fa&middot;fb &lt; 0?"}
+    F -- No --> F1[Error Bolzano]
+    F1 --> Z
+    F -- Si --> G["k=0, error=&infin;"]
+    G --> H{"error &gt; e AND k &lt; Nmax?"}
+    H -- No --> S[Ir a salida]
+    H -- Si --> I["c = &#40;a&middot;fb - b&middot;fa&#41; / &#40;fb - fa&#41;"]
+    I --> J["fc = f&#40;c&#41;"]
+    J --> K[raiz = c]
+    K --> L{c != 0?}
+    L -- Si --> M["error = &#124;b-a&#124; / &#124;c&#124;"]
+    L -- No --> N["error = &#124;b-a&#124;"]
+    M --> O{"&#124;fc&#124; &le; e?"}
+    N --> O
+    O -- Si --> S
+    O -- No --> P{"fa&middot;fc &lt; 0?"}
+    P -- Si --> Q[b = c]
+    Q --> R[fb = fc]
+    P -- No --> T[a = c]
+    T --> U[fa = fc]
+    R --> V[k = k + 1]
+    U --> V
+    V --> H
+    S --> W{"error &le; e?"}
+    W -- Si --> W1[Tolerancia alcanzada]
+    W1 --> Z
+    W -- No --> W2[Max iteraciones]
+    W2 --> Z
 ```
 
-## Seudocodigo
-```text
+## Seudocódigo
+
+```
 ALGORITMO FALSA_POSICION
+
 ENTRADA: f, a, b, e, Nmax
-SALIDA: raiz_aprox o mensajes
 
-1 LEER f, a, b, e, Nmax
+1  Leer datos
 
-2 SI f NO ES CONTINUA en [a,b] (segun info del usuario) ENTONCES
-     ESCRIBIR "Error: continuidad"
-     ESCRIBIR "Revise f o el intervalo"
-     TERMINAR
-  FIN SI
+2  Verificar continuidad
 
-3 fa <- f(a)
-  fb <- f(b)
+3  fa = f(a)
+   fb = f(b)
 
-4 SI fa*fb >= 0 ENTONCES
-     ESCRIBIR "Error: no cumple Bolzano"
-     ESCRIBIR "Revise f o el intervalo"
-     TERMINAR
-  FIN SI
+4  Si fa * fb >= 0
+       Error Bolzano
 
-5 k <- 0
-  error <- INFINITO
-  raiz_aprox <- a
+5  k = 0
+   error = infinito
 
-6 MIENTRAS (error > e) Y (k < Nmax) HACER
-     c <- (a*fb - b*fa)/(fb - fa)
-     fc <- f(c)
-     raiz_aprox <- c
+6  Mientras error > e y k < Nmax
 
-     SI c <> 0 ENTONCES
-         error <- ABS(b - a) / ABS(c)
-     SINO
-         error <- ABS(b - a)
-     FIN SI
+       c  = (a*fb - b*fa) / (fb - fa)
+       fc = f(c)
 
-     SI ABS(fc) <= e ENTONCES
-         ESCRIBIR "Se encontro cero aproximado"
-         SALIR DEL BUCLE
-     FIN SI
+       Calcular error
 
-     SI fa*fc < 0 ENTONCES
-         b <- c
-         fb <- fc
-     SINO
-         a <- c
-         fa <- fc
-     FIN SI
+       Si |fc| <= e
+           salir
 
-     k <- k + 1
-  FIN MIENTRAS
+       Si fa * fc < 0
+           b = c
+       Sino
+           a = c
 
-7 SI error <= e ENTONCES
-     ESCRIBIR "Se alcanzo tolerancia"
-     ESCRIBIR "Raiz aproximada:", raiz_aprox
-  SINO
-     ESCRIBIR "Se alcanzo Nmax"
-     ESCRIBIR "Ultima raiz aproximada:", raiz_aprox
-  FIN SI
+       k = k + 1
 
-8 DEVOLVER raiz_aprox
-FIN
+7  Mostrar resultado
 ```
